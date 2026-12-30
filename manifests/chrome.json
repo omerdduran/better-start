@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "Better Start",
+  "version": "2.0.0",
+  "description": "A fast, private, keyboard-first start page with local commands, workspaces, themes and widgets.",
+  "author": "Ömer Duran",
+  "homepage_url": "https://github.com/omerdduran/better-start",
+  "icons": {
+    "16": "assets/icons/icon16.png",
+    "48": "assets/icons/icon48.png",
+    "128": "assets/icons/icon128.png"
+  },
+  "chrome_url_overrides": {
+    "newtab": "newtab.html"
+  },
+  "omnibox": {
+    "keyword": "bs"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "permissions": [
+    "storage",
+    "search"
+  ],
+  "optional_permissions": [
+    "tabs",
+    "bookmarks"
+  ],
+  "content_security_policy": {
+    "extension_pages": "default-src 'self'; script-src 'self'; object-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://wttr.in https://geocoding-api.open-meteo.com; frame-src 'self'; base-uri 'none'; form-action 'none'"
+  }
+}

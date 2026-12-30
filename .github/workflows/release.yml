@@ -1,0 +1,84 @@
+name: Release verification
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    name: Validate release version and tag
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version-file: .nvmrc
+      - name: Validate semantic version, tag and package alignment
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ "${{ github.ref_type }}" = "tag" ]; then
+            TAG="$GITHUB_REF_NAME"
+            if ! printf '%s' "$TAG" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$'; then
+              echo "Tag is not semantic version format: $TAG" >&2
+              exit 1
+            fi
+            EXPECTED="v$(node -p "require('./package.json').version")"
+            if [ "$TAG" != "$EXPECTED" ]; then
+              echo "Tag $TAG does not match package.json version $EXPECTED" >&2
+              exit 1
+            fi
+            git fetch --tags --force
+            if ! git rev-parse -q --verify "refs/tags/$TAG" >/dev/null; then
+              echo "Tag $TAG does not exist in the repository" >&2
+              exit 1
+            fi
+            if [ "$(git rev-parse "${TAG}^{commit}")" != "$(git rev-parse HEAD)" ]; then
+              echo "Tag $TAG does not point at the checked-out commit" >&2
+              exit 1
+            fi
+          else
+            echo "Manual workflow dispatch dry-run: build and verification only; no release is created."
+          fi
+
+  build:
+    name: Build, verify and package
+    needs: validate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run validate:manifests
+      - run: npm run verify
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+      - run: npm run test:a11y
+      - run: npm run test:visual
+      - run: npm run package
+      - run: npm run test:reproducibility
+      - run: npx web-ext lint --source-dir dist/firefox
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: better-start-release-${{ github.ref_name }}
+          path: |
+            dist/*.zip
+            dist/SHA256SUMS
+            artifacts/release/
+            artifacts/reports/
+            artifacts/benchmarks/
+          retention-days: 30

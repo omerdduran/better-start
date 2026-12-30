@@ -1,0 +1,31 @@
+{
+  "settings": {
+    "theme": "catppuccin",
+    "defaultSearch": "google",
+    "newTab": true,
+    "focusPage": true,
+    "pageTitle": "Legacy Imported Title",
+    "settingsIconHoverOnly": false,
+    "weatherEnabled": false,
+    "weatherLocation": "",
+    "weatherF": false,
+    "weatherHumidity": true,
+    "weatherWind": true,
+    "weatherUV": true,
+    "clockEnabled": true,
+    "clock24h": true,
+    "clockShowDate": true,
+    "clockShowSeconds": false,
+    "clockSecondaryTimezones": "",
+    "commandsColumns": 4
+  },
+  "customCommands": {
+    "legacy": {
+      "name": "Legacy Link",
+      "url": "https://legacy.example/",
+      "searchTemplate": "/search?q={}"
+    }
+  },
+  "deletedCommands": ["u"],
+  "commandsOrder": ["legacy", "g"]
+}

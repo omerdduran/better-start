@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 2,
+  "general": {
+    "pageTitle": "Better Start",
+    "language": "auto",
+    "focusPage": true,
+    "settingsIconHoverOnly": false
+  },
+  "search": {
+    "engine": "duckduckgo",
+    "customEngines": {},
+    "openInNewTab": true,
+    "suggestions": true,
+    "suggestionDelay": 0,
+    "showPreview": true,
+    "fuzzySearch": true,
+    "bangs": {
+      "w": {
+        "name": "Wikipedia",
+        "template": "https://en.wikipedia.org/w/index.php?search={}"
+      },
+      "mdn": {
+        "name": "MDN",
+        "template": "https://developer.mozilla.org/en-US/search?q={}"
+      },
+      "npm": {
+        "name": "npm",
+        "template": "https://www.npmjs.com/search?q={}"
+      },
+      "gh": {
+        "name": "GitHub",
+        "template": "https://github.com/search?q={}"
+      }
+    }
+  },
+  "appearance": {
+    "themeMode": "system",
+    "palette": "better-start-light",
+    "visualStyle": "native",
+    "layout": "classic",
+    "density": "comfortable",
+    "motion": "system",
+    "fontFamily": "system",
+    "fontSize": 16,
+    "fontWeight": 400,
+    "letterSpacing": 0,
+    "borderRadius": 12,
+    "borderWidth": 1,
+    "commandSize": "medium",
+    "iconSize": 16,
+    "spacing": 1,
+    "custom": {
+      "background": "",
+      "surface": "",
+      "text": "",
+      "textSubtle": "",
+      "accent": "",
+      "border": "",
+      "focus": ""
+    },
+    "layoutConfig": {
+      "align": "center",
+      "columns": 4,
+      "maxWidth": 960,
+      "spacing": 16,
+      "positionX": 50,
+      "positionY": 50,
+      "showCommands": true,
+      "showIcons": true,
+      "widgetsPlacement": "auto",
+      "searchPlacement": "center"
+    },
+    "background": {
+      "type": "solid",
+      "color": "",
+      "gradient": "",
+      "pattern": "none",
+      "patternOpacity": 0.08,
+      "assetId": "",
+      "lightAssetId": "",
+      "darkAssetId": "",
+      "size": "cover",
+      "position": "center",
+      "blur": 0,
+      "grain": 0,
+      "overlay": 0,
+      "overlayColor": "#000000",
+      "brightness": 1,
+      "contrast": 1,
+      "vignette": false,
+      "videoMuted": true
+    }
+  },
+  "privacy": {
+    "weather": false,
+    "geocoding": false,
+    "remoteSuggestions": false,
+    "sync": false,
+    "remoteFavicons": false,
+    "tabSearch": false,
+    "bookmarkSearch": false
+  },
+  "commands": {
+    "custom": {},
+    "deleted": [],
+    "order": []
+  },
+  "workspaces": {
+    "activeId": "default",
+    "items": [
+      {
+        "id": "default",
+        "name": "Default",
+        "icon": "",
+        "palette": "",
+        "themeMode": "",
+        "layout": "",
+        "background": null,
+        "layoutConfig": {},
+        "widgets": {},
+        "commands": {
+          "extra": {},
+          "hidden": [],
+          "order": [],
+          "overrides": {}
+        }
+      }
+    ]
+  },
+  "launchGroups": [],
+  "widgets": {
+    "clock": {
+      "enabled": true,
+      "format24h": false,
+      "showDate": true,
+      "showSeconds": false,
+      "dateFormat": "long",
+      "secondaryTimezones": "",
+      "analog": false
+    },
+    "weather": {
+      "enabled": false,
+      "location": "",
+      "units": "celsius",
+      "humidity": true,
+      "wind": true,
+      "uv": true,
+      "forecast": true
+    },
+    "calendar": {
+      "enabled": false,
+      "firstDay": "locale",
+      "weekNumbers": false
+    },
+    "countdown": {
+      "enabled": false
+    },
+    "notes": {
+      "enabled": false
+    },
+    "pomodoro": {
+      "enabled": false,
+      "focusMinutes": 25,
+      "shortBreakMinutes": 5,
+      "longBreakMinutes": 15,
+      "longBreakEvery": 4
+    },
+    "todo": {
+      "enabled": false
+    },
+    "stopwatch": {
+      "enabled": false
+    },
+    "timer": {
+      "enabled": false
+    },
+    "yearProgress": {
+      "enabled": false
+    },
+    "weekNumber": {
+      "enabled": false
+    },
+    "readingList": {
+      "enabled": false
+    },
+    "sunrise": {
+      "enabled": false,
+      "latitude": null,
+      "longitude": null
+    }
+  },
+  "shortcuts": {
+    "openPalette": "Mod+Shift+K",
+    "openSettings": "Mod+Shift+,"
+  }
+}

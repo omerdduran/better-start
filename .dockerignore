@@ -1,0 +1,12 @@
+node_modules
+dist
+artifacts
+.git
+.github
+.direnv
+result
+tests
+docs
+web-ext-artifacts
+*.log
+*.zip

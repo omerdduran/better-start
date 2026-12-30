@@ -1,0 +1,13 @@
+# Example Caddy configuration for the Better Start standalone build.
+# Build first: npm ci && npm run build:web
+# Adjust the root path if serving from another directory.
+:8080 {
+	root * ./dist/web
+	encode zstd gzip
+	file_server
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy no-referrer
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+	}
+}
