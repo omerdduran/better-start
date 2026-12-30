@@ -47,10 +47,12 @@
   is not supported for sync storage; export a backup first. Legacy v1 keys remain
   untouched as fallback.
 - **Visual snapshots:** Playwright comparisons use browser-canvas pixel diffs
-  with channel tolerance 6 and a 0.02% pixel threshold. Snapshots are validated in
-  this Chromium/Linux environment; cross-platform font/rasterization differences
-  may require separate baselines. Automated checks are supplemented by manual
-  review.
+  with channel tolerance 6 and a 0.02% pixel threshold. Committed snapshots are
+  validated for the pinned Chromium/Linux environment; `tests/visual/fonts/`
+  bundles OFL-licensed test-only font subsets and `tests/visual/run.mjs` points
+  Chromium's fontconfig at them so Linux CI and local runs render consistently.
+  Other platforms/browser rasterizers may still require separate baselines.
+  Automated checks are supplemented by manual review.
 - **Video backgrounds:** muted looping WebM playback, reduced-motion pause and
   reload reuse are covered by E2E tests. Other codecs/containers depend on browser
   support; file type/size validation applies.

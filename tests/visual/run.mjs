@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import {
@@ -134,6 +135,48 @@ const scenarios = [];
 let server;
 let browser;
 
+/**
+ * Visual snapshots are compared pixel-for-pixel across local and CI Linux
+ * environments. Bundle the exact local font faces as test-only fixtures and
+ * point Chromium's fontconfig at them so rendering does not depend on which
+ * desktop fonts happen to be installed on the host.
+ */
+function createVisualFontConfig() {
+  const fontsDir = path.resolve('tests/visual/fonts');
+  if (!fs.existsSync(fontsDir)) return null;
+  const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'better-start-visual-fonts-'));
+  const cacheDir = path.join(tempDir, 'cache');
+  fs.mkdirSync(cacheDir);
+  const escapeXml = (value) => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+  const configPath = path.join(tempDir, 'fonts.conf');
+  const config = `<?xml version="1.0"?>
+<!DOCTYPE fontconfig SYSTEM "urn:fontconfig:fonts.dtd">
+<fontconfig>
+  <dir>${escapeXml(fontsDir)}</dir>
+  <cachedir>${escapeXml(cacheDir)}</cachedir>
+  <match target="pattern"><test qual="any" name="family"><string>sans-serif</string></test><edit name="family" mode="assign_replace" binding="strong"><string>Inter</string></edit></match>
+  <match target="pattern"><test qual="any" name="family"><string>system-ui</string></test><edit name="family" mode="assign_replace" binding="strong"><string>Inter</string></edit></match>
+  <match target="pattern"><test qual="any" name="family"><string>ui-sans-serif</string></test><edit name="family" mode="assign_replace" binding="strong"><string>Inter</string></edit></match>
+  <match target="pattern"><test qual="any" name="family"><string>Helvetica Neue</string></test><edit name="family" mode="assign_replace" binding="strong"><string>Inter</string></edit></match>
+  <match target="pattern"><test qual="any" name="family"><string>monospace</string></test><edit name="family" mode="assign_replace" binding="strong"><string>JetBrains Mono</string></edit></match>
+  <match target="pattern"><test qual="any" name="family"><string>serif</string></test><edit name="family" mode="assign_replace" binding="strong"><string>Liberation Serif</string></edit></match>
+  <match target="pattern"><test qual="any" name="family"><string>Arial</string></test><edit name="family" mode="assign_replace" binding="strong"><string>Liberation Sans</string></edit></match>
+  <alias binding="same"><family>sans-serif</family><prefer><family>Inter</family></prefer></alias>
+  <alias binding="same"><family>monospace</family><prefer><family>JetBrains Mono</family></prefer></alias>
+  <alias binding="same"><family>serif</family><prefer><family>Liberation Serif</family></prefer></alias>
+  <match target="pattern"><test qual="any" name="family"><string>Inter</string></test><test name="weight" compare="eq"><int>190</int></test><edit name="weight" mode="assign"><int>180</int></edit></match>
+  <match target="pattern"><edit name="hinting" mode="append"><bool>true</bool></edit><edit name="autohint" mode="append"><bool>false</bool></edit></match>
+  <match target="pattern"><edit name="hintstyle" mode="append"><const>hintslight</const></edit></match>
+  <match target="pattern"><edit name="rgba" mode="append"><const>none</const></edit></match>
+  <match target="pattern"><edit name="antialias" mode="append"><bool>true</bool></edit></match>
+  <match target="pattern"><edit name="lcdfilter" mode="append"><const>lcddefault</const></edit></match>
+</fontconfig>
+`;
+  fs.writeFileSync(configPath, config);
+  process.env.FONTCONFIG_FILE = configPath;
+  return tempDir;
+}
+
 async function createVisualSession(colorScheme = 'light', viewport = { width: 1440, height: 900 }) {
   const context = await browser.newContext({
     viewport,
@@ -238,6 +281,7 @@ async function capture(page, name, options = {}) {
 }
 
 async function main() {
+  const fontTempDir = createVisualFontConfig();
   server = await startServer(path.resolve('dist/web'));
   browser = await launchBrowser();
   const { context, page, errors } = await createVisualSession();
@@ -523,6 +567,7 @@ async function main() {
   await context.close();
   await browser.close();
   await server.close();
+  if (fontTempDir) fs.rmSync(fontTempDir, { recursive: true, force: true });
 
   const mismatches = scenarios.filter((s) => s.visualStatus === 'DIFF');
   const checkFailures = scenarios.filter((s) => s.checks.length);

@@ -72,9 +72,11 @@ makes no external network requests with fresh default settings.
 - **Firefox:** MV2 with preserved gecko id `better-startpage@omerduran.dev`;
   load `dist/firefox/manifest.json` as a temporary add-on for development, or
   submit the release ZIP for AMO signing. The release ZIP is unsigned.
-- **Standalone web:** build with `npm run build:web` and serve `dist/web` (or
-  use the included Docker/Caddy/Nix deployment files). GitHub Pages deployment is
-  provided by `.github/workflows/pages.yml`.
+- **Standalone web:** try the live demo at
+  <https://omerdduran.github.io/better-start/>, or build with
+  `npm run build:web` and serve `dist/web` (or use the included
+  Docker/Caddy/Nix deployment files). GitHub Pages deployment is provided by
+  `.github/workflows/pages.yml`.
 
 ## Upgrade and backup
 

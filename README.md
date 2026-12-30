@@ -15,12 +15,24 @@ shortcuts.
 
 ![Better Start Classic layout](docs/images/hero.png)
 
+## Live demo
+
+Try the standalone build at **<https://omerdduran.github.io/better-start/>**.
+
+The demo is a static, backend-free build served from this repository's GitHub
+Pages project path. It uses only local browser storage and makes no external
+requests with default settings; open-tab/bookmark search and sync are
+extension-only. As with any shared-origin project site, use a dedicated origin
+if you need isolation from other applications hosted under the same account
+origin.
+
 ## Browser extensions and stores
 
 Existing public store listings currently distribute the v1.x release. **Version
 2.0.0 has not been submitted to the Chrome Web Store or Firefox Add-ons yet**;
-build and load the 2.0.0 source from this repository or a GitHub Release
-package in the meantime.
+build and load the 2.0.0 source from this repository or use the verified
+packages from [GitHub Releases](https://github.com/omerdduran/better-start/releases)
+in the meantime.
 
 - [Chrome Web Store listing](https://chromewebstore.google.com/detail/ilnagcflpnafjkihcdeeeendjpoghlab?utm_source=item-share-cb) (v1.x)
 - [Firefox Add-ons listing](https://addons.mozilla.org/en-US/firefox/addon/better-start/) (v1.x)

@@ -127,6 +127,7 @@ with Caddy `handle_path /start/*`) and use a relative deployment config URL.
 
 ### GitHub Pages
 
+The live demo is deployed at <https://omerdduran.github.io/better-start/>.
 Build with `npm run build:web`; the included `.github/workflows/pages.yml`
 builds and deploys only `dist/web/` to the repository's project path on pushes
 to `main` (or manual dispatch). No server configuration is required. Project
